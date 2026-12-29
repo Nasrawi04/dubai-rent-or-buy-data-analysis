@@ -138,6 +138,7 @@ th{font-weight:500;color:var(--soft)}
 .bar span{display:flex;justify-content:space-between;gap:16px}
 .bar i{display:block;height:22px;border-radius:0 5px 5px 0;background:#5d858f;margin-top:6px;transform-origin:left}
 .bar.best i{background:var(--buy)}
+.demo{display:block;width:100%;height:auto;margin-top:40px;border-radius:14px;border:1px solid var(--line);background:var(--sea)}
 .table-wrap{overflow-x:auto;margin-top:28px}
 #table{width:100%;min-width:680px}
 #table button{font:inherit;color:inherit;background:none;border:0;padding:4px 0;cursor:pointer;min-height:32px}
