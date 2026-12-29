@@ -1,0 +1,5 @@
+data/raw/
+.venv/
+.DS_Store
+data/processed/fact_*.csv
+linkedin/

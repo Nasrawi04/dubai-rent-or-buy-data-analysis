@@ -1,0 +1,8 @@
+{
+  "name": "Dubai Rent or Buy",
+  "dataColors": ["#E8794F", "#2F9FD0", "#5D858F", "#F6E7C1", "#A9C3C6"],
+  "background": "#0C2730", "foreground": "#EAF3F2", "tableAccent": "#E8794F",
+  "maximum": "#FF8655", "center": "#8A9A9D", "minimum": "#2F9FD0",
+  "visualStyles": { "*": { "*": { "background": [{ "show": true, "color": { "solid": { "color": "#123440" } }, "transparency": 0 }] } },
+    "page": { "*": { "background": [{ "color": { "solid": { "color": "#0C2730" } }, "transparency": 0 }] } } }
+}

@@ -1,0 +1,24 @@
+{
+  "train": 428806,
+  "test": 128366,
+  "results": [
+    {
+      "model": "Area median rule",
+      "typical_error_pct": 12.9,
+      "within_10_pct": 40.0,
+      "within_20_pct": 68.8
+    },
+    {
+      "model": "Linear regression",
+      "typical_error_pct": 14.8,
+      "within_10_pct": 36.6,
+      "within_20_pct": 61.6
+    },
+    {
+      "model": "Random forest",
+      "typical_error_pct": 10.1,
+      "within_10_pct": 49.8,
+      "within_20_pct": 75.2
+    }
+  ]
+}
