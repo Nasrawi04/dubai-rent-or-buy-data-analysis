@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dubai: Rent or Buy?</title>
+<meta name="description" content="Where Dubai flat prices are rising fastest, where rent is highest for the price, and when buying beats renting.">
+<meta name="theme-color" content="#0c2730">
+<link rel="canonical" href="https://nasrawi04.github.io/dubai-rent-or-buy/">
+<meta property="og:title" content="Dubai: Rent or Buy?">
+<meta property="og:description" content="What 745,526 home sales and 4.2 million rental contracts say, with a calculator to try your own numbers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nasrawi04.github.io/dubai-rent-or-buy/">
+<meta property="og:image" content="https://nasrawi04.github.io/dubai-rent-or-buy/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/readex-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#calculator">Skip to the calculator</a>
+<nav class="top" aria-label="Sections">
+  <a class="brand" href="#top">Dubai: rent or buy?</a>
+  <div><a href="#market">Market</a><a href="#moving">Moving</a><a href="#compare">Compare</a><a href="#calculator" class="cta">Calculator</a></div>
+</nav>
+<main id="top">
+  <section class="story" aria-label="Map story">
+    <div class="stage">
+      <svg id="map" role="img" aria-label="Map of Dubai areas. The full numbers are in the table further down."></svg>
+      <div id="legend" class="legend"></div>
+    </div>
+    <div class="steps">
+      <header class="hero">
+        <div class="wrap">
+          <h1>Dubai: rent or&nbsp;buy?</h1>
+          <p id="lead" class="lead">Loading the data…</p>
+          <p class="cue"><svg viewBox="0 0 30 34" width="30" height="34" aria-hidden="true"><path d="M3 9v17a12 5 0 0 0 24 0V9z" fill="#b9a988"/><ellipse cx="15" cy="9" rx="12" ry="5" fill="#f6e7c1"/></svg><span>Taller columns cost more per sqm.<br>Wider ones sold more flats.</span></p>
+        </div>
+      </header>
+      <article class="step" data-step="price"><div class="card"><p class="big" id="b-price"></p><h2>The coast costs the most</h2><p id="t-price"></p></div></article>
+      <article class="step" data-step="growth"><div class="card"><p class="big" id="b-growth"></p><h2>The fastest rises are inland</h2><p id="t-growth"></p></div></article>
+      <article class="step" data-step="yield"><div class="card"><p class="big" id="b-yield"></p><h2>Cheaper areas earn more rent for the price</h2><p id="t-yield"></p></div></article>
+      <article class="step" data-step="scatter"><div class="card"><p class="big" id="b-scatter"></p><h2>Few areas have both</h2><p id="t-scatter"></p></div></article>
+    </div>
+  </section>
+
+  <section class="block" id="market">
+    <div class="wrap split">
+      <div class="aside">
+        <h2 id="h-market"></h2>
+        <p id="t-market" class="body"></p>
+        <p class="keys"><span class="key" style="--k:var(--buy)">Off-plan, bought before it is built</span><span class="key" style="--k:var(--rent)">Ready to move in</span></p>
+      </div>
+      <div>
+        <figure><figcaption>Flats sold per month</figcaption><div id="c-sales" class="chart tall"></div></figure>
+        <figure><figcaption>Median flat price, AED per sqm <small>Bold line: 3-month average</small></figcaption><div id="c-price" class="chart tall"></div></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="block sand" id="moving">
+    <div class="wrap">
+      <div class="head"><h2 id="h-gap"></h2><p id="t-gap" class="body"></p></div>
+      <figure><figcaption>New tenants' rent compared with renewing tenants', same area and bedrooms</figcaption><div id="c-gap" class="chart wide-chart"></div></figure>
+    </div>
+  </section>
+
+  <section class="block" id="compare">
+    <div class="wrap">
+      <div class="head"><h2>Compare two areas</h2><p class="body">Each thin line is one of the 34 areas, so you can see where your two sit.</p></div>
+      <div class="controls">
+        <label>First area <select id="a1"></select></label>
+        <label>Second area <select id="a2"></select></label>
+      </div>
+      <div class="pair">
+        <div id="strips"></div>
+        <figure><figcaption>Median ready-flat price, AED per sqm</figcaption><div id="c-compare" class="chart tall"></div></figure>
+      </div>
+      <div id="homes" class="homes"></div>
+    </div>
+  </section>
+
+  <section class="block calc" id="calculator">
+    <div class="wrap">
+      <h2>Compare the cost of renting and buying</h2>
+      <p class="body">Pick a flat to fill in its typical price and rent. Then change anything. The assumptions below are starting points I chose, not forecasts or advice.</p>
+      <form id="form" class="calc-grid">
+        <div class="inputs">
+          <label class="wide">Area <select id="f-area"></select></label>
+          <label class="wide">Bedrooms <select id="f-beds"></select></label>
+          <label>Price, AED <input id="f-price" type="text" min="1" data-step="10000" inputmode="numeric" autocomplete="off"></label>
+          <label>Rent per year, AED <input id="f-rent" type="text" min="1" data-step="1000" inputmode="numeric" autocomplete="off"></label>
+          <div class="wide years">
+            <label for="f-years">Years you'd stay</label>
+            <div class="slide"><output id="o-years" for="f-years"></output><input id="f-years" type="range" min="1" max="20" value="7"></div>
+            <div class="ticks" aria-hidden="true"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span></div>
+            <p class="slide-key"><span class="key" style="--k:#2f9fd0">Renting costs less</span><span class="key" style="--k:#e8794f">Buying costs less</span></p>
+          </div>
+          <details class="wide" open><summary>Assumptions</summary>
+            <div class="assume">
+              <label>Deposit, % <input id="f-deposit" type="number" value="20" min="0" max="100" step="1"></label>
+              <label>Mortgage rate, % <input id="f-rate" type="number" value="4.5" min="0" max="20" step="0.1"></label>
+              <label>Mortgage length, years <input id="f-term" type="number" value="25" min="1" max="35" step="1"></label>
+              <label>Buying fees, % of price <input id="f-fees" type="number" value="7" min="0" max="20" step="0.5"></label>
+              <label>Selling fees, % of price <input id="f-sell" type="number" value="2" min="0" max="20" step="0.5"></label>
+              <label>Service charge, AED per sqm a year <input id="f-service" type="number" value="160" min="0" max="1000" step="10"></label>
+              <label>Price growth, % a year <input id="f-growth" type="number" value="2" min="-20" max="20" step="0.5"></label>
+              <label>Rent growth, % a year <input id="f-rentgrowth" type="number" value="3" min="-20" max="20" step="0.5"></label>
+              <label>Return on savings, % a year <input id="f-savings" type="number" value="4" min="0" max="20" step="0.5"></label>
+            </div>
+          </details>
+        </div>
+        <div class="result">
+          <p id="verdict" class="verdict" aria-live="polite"></p>
+          <div id="versus" class="versus"></div>
+          <p id="verdict-more" class="body"></p>
+          <figure><figcaption>Total cost by year you leave, in today's AED</figcaption><div id="c-calc" class="chart"></div></figure>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap split model">
+      <div><h2 id="h-model"></h2><p id="t-model" class="body"></p></div>
+      <div id="c-model" class="bars"></div>
+    </div>
+  </section>
+
+  <section class="wrap block" id="table-block">
+    <div class="head"><h2>Every area</h2><p class="body">Ready flats, <span id="period"></span>. Choose a column heading to sort.</p></div>
+    <div class="table-wrap"><table id="table"></table></div>
+  </section>
+
+  <section class="wrap block notes">
+    <h2>How this was made</h2>
+    <ul>
+      <li id="n-size"></li>
+      <li><b>Medians, not averages,</b> so a few huge deals don't distort an area. Areas with fewer than 100 matching sales in either year are left out.</li>
+      <li><b>Growth</b> compares flats with the same number of bedrooms, year on year, then combines them. The likely range comes from redrawing each area's sales at random 400 times and keeping the middle 95% of results.</li>
+      <li><b>Rent as % of price</b> uses new contracts only, matched by area and bedrooms. It is before service charges, fees and empty months.</li>
+      <li><b>Removed:</b> contracts covering several homes, because each line repeats the full amount, and rents with unusable sizes (about 7%).</li>
+      <li><b>Area names</b> are the common ones. Some official districts cover more than one community. Bubbles sit at approximate centres.</li>
+      <li>The newest months can still rise a little as late registrations arrive.</li>
+    </ul>
+    <div>
+    <p class="body"><strong>This is a student project, not financial or investment advice.</strong> It has no listings, promotes no property or developer, and earns nothing. Area names only identify places. Figures may contain errors, so check with a licensed professional before any decision.</p>
+    <p class="body">Contains data from the Dubai Land Department, adapted from <a href="https://data.dubai/en/l/470061">Real Estate Transactions</a> and <a href="https://data.dubai/en/l/468586">Rent Contracts</a> on Data Dubai, used under its <a href="https://data.dubai/documents/20117/0/Open+Data+License+-+English+%284%29.pdf/b4116590-0abb-ee75-5d74-ca33eca79b64">open data licence</a>. This project is independent and not endorsed by any government body. The adapted summary data is offered under the same licence. Coastline and area centres © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>; two centres from Wikidata.</p>
+    <p class="body">This site uses no cookies or tracking, and nothing you type in the calculator leaves your device.</p>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><p class="end">Made by Mohammad Rahimi</p><p>Computing and IT student at RIT Dubai. <a href="https://mohammad.myscreenfolio.com">See my other projects</a></p><a href="#top">Back to the map</a></div></footer>
+<div id="tip" class="tip" role="status"></div>
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="calc.js"></script>
+<script src="controls.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
