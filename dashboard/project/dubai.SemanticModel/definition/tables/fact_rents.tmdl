@@ -1,0 +1,66 @@
+table fact_rents
+	lineageTag: 106d1b7d-7e36-514f-92e7-49f8cb722b76
+
+	column start_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: c4889f8a-7ccd-5f80-9227-6098eb3ea76f
+		summarizeBy: none
+		sourceColumn: start_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column area_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c082c618-7d94-5cd8-9220-447216a67e43
+		summarizeBy: none
+		sourceColumn: area_id
+
+	column home_type
+		dataType: string
+		isHidden
+		lineageTag: ea834adb-d972-51a7-92c2-0e415d11d3bf
+		summarizeBy: none
+		sourceColumn: home_type
+
+	column contract_type
+		dataType: string
+		lineageTag: 9c3d2213-2cb6-5418-919b-9305057ea095
+		summarizeBy: none
+		sourceColumn: contract_type
+
+	column bedrooms
+		dataType: string
+		isHidden
+		lineageTag: f6efc579-ea1e-57dd-95f8-dc12eeaf4ef9
+		summarizeBy: none
+		sourceColumn: bedrooms
+
+	column annual_rent_aed
+		dataType: double
+		formatString: #,0
+		lineageTag: 5556ad90-397f-529c-87cf-184a8e5ae357
+		summarizeBy: none
+		sourceColumn: annual_rent_aed
+
+	column rent_per_sqm
+		dataType: double
+		formatString: #,0
+		lineageTag: 95bc8996-4fa6-5bd2-a46c-652ae053868f
+		summarizeBy: none
+		sourceColumn: rent_per_sqm
+
+	partition fact_rents = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_rents.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Removed = Table.RemoveColumns(Headers, {"size_sqm"}),
+				    Typed = Table.TransformColumnTypes(Removed, {{"start_date", type date}, {"area_id", Int64.Type}, {"home_type", type text}, {"contract_type", type text}, {"bedrooms", type text}, {"annual_rent_aed", type number}, {"rent_per_sqm", type number}}, "en-US")
+				in
+				    Typed
+

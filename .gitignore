@@ -3,3 +3,6 @@ data/raw/
 .DS_Store
 data/processed/fact_*.csv
 linkedin/
+dashboard/*.zip
+dashboard/*.pbix
+**/.pbi/

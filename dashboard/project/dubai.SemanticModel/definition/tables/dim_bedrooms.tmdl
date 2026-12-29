@@ -1,0 +1,24 @@
+table dim_bedrooms
+	lineageTag: 31f319e0-db70-59d0-a676-65f6cf03d160
+
+	column bedrooms
+		dataType: string
+		isKey
+		lineageTag: 256abba2-c56c-5f2b-a905-94138b363f52
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [bedrooms]
+		sortByColumn: order
+
+	column order
+		dataType: int64
+		isHidden
+		lineageTag: 6563728e-6b3d-5cef-8a93-a9e248ffa867
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [order]
+
+	partition dim_bedrooms = calculated
+		mode: import
+		source = DATATABLE("bedrooms", STRING, "order", INTEGER, {{"Studio", 1}, {"1 bed", 2}, {"2 bed", 3}, {"3 bed", 4}, {"4+ bed", 5}, {"Unknown", 6}})
+

@@ -1,0 +1,44 @@
+relationship c16e159c-ff36-5db0-afd8-f401f07fadac
+	fromColumn: fact_sales.area_id
+	toColumn: dim_area.area_id
+
+relationship ec5cc55c-b960-5703-b2b1-9557e2a4bcf5
+	fromColumn: fact_rents.area_id
+	toColumn: dim_area.area_id
+
+relationship e98248d8-1b34-5a44-9d8b-99f59dc51273
+	fromColumn: yield_by_bedrooms.area_id
+	toColumn: dim_area.area_id
+
+relationship 5b8f12bc-e763-5989-9eb6-9211a65e8adf
+	fromColumn: area_summary.area_id
+	toColumn: dim_area.area_id
+
+relationship d0bc9abe-39c4-5209-8712-ae01967a28eb
+	fromColumn: fact_sales.sale_date
+	toColumn: dim_date.date
+
+relationship 2770e747-877e-5abd-a958-15f24089805b
+	fromColumn: fact_rents.start_date
+	toColumn: dim_date.date
+
+relationship b10fffb2-145f-5350-9a24-af717a9af51b
+	fromColumn: fact_sales.bedrooms
+	toColumn: dim_bedrooms.bedrooms
+
+relationship 59ed916c-005d-5209-bcf6-b6523c109b91
+	fromColumn: fact_rents.bedrooms
+	toColumn: dim_bedrooms.bedrooms
+
+relationship 16818385-b4f2-50a0-ae5e-6d2a5b44aaa3
+	fromColumn: yield_by_bedrooms.bedrooms
+	toColumn: dim_bedrooms.bedrooms
+
+relationship 13fd7206-ff7f-5ef0-92ef-16ae0fd9f50a
+	fromColumn: fact_sales.home_type
+	toColumn: dim_home_type.home_type
+
+relationship a039ab29-0c07-5fbf-803e-fb1eb554fb4b
+	fromColumn: fact_rents.home_type
+	toColumn: dim_home_type.home_type
+

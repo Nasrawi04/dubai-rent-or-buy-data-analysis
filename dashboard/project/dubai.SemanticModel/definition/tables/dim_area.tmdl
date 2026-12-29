@@ -1,0 +1,40 @@
+table dim_area
+	lineageTag: c4e60cba-6593-5c27-9fec-72a4e13e7553
+
+	column area_id
+		dataType: int64
+		isHidden
+		isKey
+		formatString: 0
+		lineageTag: 49215b87-e0a9-5aa9-814a-7d88669f85db
+		summarizeBy: none
+		sourceColumn: area_id
+
+	column official_name
+		dataType: string
+		lineageTag: e80d5082-4340-58be-aa61-ad38c811f90b
+		summarizeBy: none
+		sourceColumn: official_name
+
+	column area
+		dataType: string
+		lineageTag: 273947f0-9943-5613-ba73-86110f8f4c22
+		summarizeBy: none
+		sourceColumn: area
+
+	column map_label = SWITCH ( dim_area[area], "Dubai Silicon Oasis", "Silicon Oasis", "Palm Jumeirah", "Palm Jumeirah", "International City Phase 1", "International City 1", "Umm Suqeim 3", "Umm Suqeim 3", "Jumeirah Village Circle (JVC)", "JVC", REPT ( UNICHAR ( 8203 ), RANKX ( dim_area, dim_area[area_id] ) ) )
+		dataType: string
+		isHidden
+		lineageTag: a997bf49-7e77-5c42-b674-1a90ed7e029a
+		summarizeBy: none
+
+	partition dim_area = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\dim_area.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"area_id", Int64.Type}, {"official_name", type text}, {"area", type text}}, "en-US")
+				in
+				    Typed
+

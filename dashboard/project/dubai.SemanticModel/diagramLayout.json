@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1098.8235676182003,
+            "y": 421.30992507506744
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "3a3cc37e-2539-5055-a9e1-c80e03141d89",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 394.69795583499575
+          },
+          "nodeIndex": "area_summary",
+          "nodeLineageTag": "0260dcdc-2e91-5445-9d8a-99c61355bfef",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.24093409534055,
+            "y": 566.43217159116386
+          },
+          "nodeIndex": "dim_area",
+          "nodeLineageTag": "c4e60cba-6593-5c27-9fec-72a4e13e7553",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 677.51766365620392,
+            "y": 614.44170193149876
+          },
+          "nodeIndex": "dim_bedrooms",
+          "nodeLineageTag": "31f319e0-db70-59d0-a676-65f6cf03d160",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 864.82356761820051,
+            "y": 12.650109075299952
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "dbd257e3-9eee-51d2-aaee-93d939ae55d9",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 580.60975340967775,
+            "y": -50
+          },
+          "nodeIndex": "dim_home_type",
+          "nodeLineageTag": "57f9bb4f-933f-5038-82f5-45673bce1e30",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.35587917052027,
+            "y": 164.96722758441251
+          },
+          "nodeIndex": "fact_rents",
+          "nodeLineageTag": "106d1b7d-7e36-514f-92e7-49f8cb722b76",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 618.44302387612106,
+            "y": 286.79797961951624
+          },
+          "nodeIndex": "fact_sales",
+          "nodeLineageTag": "7ec1a230-9100-5d80-b16e-1932ee09da06",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1382.8235676182003,
+            "y": 495.30992507506744
+          },
+          "nodeIndex": "rent_gap",
+          "nodeLineageTag": "72b7113c-07f1-58cb-849f-5251277017f4",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1666.8235676182003,
+            "y": 471.30992507506744
+          },
+          "nodeIndex": "rolling_citywide",
+          "nodeLineageTag": "3adf3e42-4bc9-5327-ae5b-88d620af7447",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 508.27447686163191,
+            "y": 792.61985015013488
+          },
+          "nodeIndex": "yield_by_bedrooms",
+          "nodeLineageTag": "40160c5c-79d7-5594-b5ae-84fa88f9fc9b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

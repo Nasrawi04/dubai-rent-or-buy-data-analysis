@@ -1,0 +1,26 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table _Measures
+ref table fact_sales
+ref table fact_rents
+ref table dim_area
+ref table dim_date
+ref table area_summary
+ref table yield_by_bedrooms
+ref table rent_gap
+ref table dim_bedrooms
+ref table dim_home_type
+ref table rolling_citywide
+
+ref cultureInfo en-US
+

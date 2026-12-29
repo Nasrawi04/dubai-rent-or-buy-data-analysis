@@ -1,0 +1,48 @@
+table rolling_citywide
+	isHidden
+	lineageTag: 3adf3e42-4bc9-5327-ae5b-88d620af7447
+
+	column month_start
+		dataType: dateTime
+		isHidden
+		lineageTag: 86d207bd-26f8-5f36-9e8f-bb249c57eaaa
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [month_start]
+
+	column stage
+		dataType: string
+		isHidden
+		lineageTag: 5988d674-911f-53e3-aff0-d47e02435134
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [stage]
+
+	column home
+		dataType: string
+		isHidden
+		lineageTag: d5504fa2-db19-5c34-aaf2-08d7f99b7785
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [home]
+
+	column beds
+		dataType: string
+		isHidden
+		lineageTag: ce7863f1-193a-5a6c-88f2-0a3ee64f93ce
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [beds]
+
+	column price
+		dataType: double
+		isHidden
+		lineageTag: 4e84462a-a7e3-5875-a718-2e60d43bc38d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [price]
+
+	partition rolling_citywide = calculated
+		mode: import
+		source = FILTER ( UNION ( SELECTCOLUMNS ( CROSSJOIN ( VALUES ( dim_date[month_start] ), ALL ( fact_sales[stage] ), VALUES ( dim_home_type[home_type] ), VALUES ( dim_bedrooms[bedrooms] ) ), "month_start", dim_date[month_start], "stage", fact_sales[stage], "home", dim_home_type[home_type], "beds", dim_bedrooms[bedrooms], "price", [Rolling price live] ), SELECTCOLUMNS ( CROSSJOIN ( VALUES ( dim_date[month_start] ), ALL ( fact_sales[stage] ), VALUES ( dim_home_type[home_type] ) ), "month_start", dim_date[month_start], "stage", fact_sales[stage], "home", dim_home_type[home_type], "beds", "All", "price", [Rolling price live] ), SELECTCOLUMNS ( CROSSJOIN ( VALUES ( dim_date[month_start] ), ALL ( fact_sales[stage] ), VALUES ( dim_bedrooms[bedrooms] ) ), "month_start", dim_date[month_start], "stage", fact_sales[stage], "home", "All", "beds", dim_bedrooms[bedrooms], "price", [Rolling price live] ), SELECTCOLUMNS ( CROSSJOIN ( VALUES ( dim_date[month_start] ), ALL ( fact_sales[stage] ) ), "month_start", dim_date[month_start], "stage", fact_sales[stage], "home", "All", "beds", "All", "price", [Rolling price live] ) ), NOT ISBLANK ( [price] ) )
+

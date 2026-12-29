@@ -1,0 +1,24 @@
+table dim_home_type
+	lineageTag: 57f9bb4f-933f-5038-82f5-45673bce1e30
+
+	column home_type
+		dataType: string
+		isKey
+		lineageTag: 8c89a20e-12e2-53c3-b49e-09cf6eb10d66
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [home_type]
+		sortByColumn: order
+
+	column order
+		dataType: int64
+		isHidden
+		lineageTag: 44f6a157-5569-5e09-b1db-da00f6375656
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [order]
+
+	partition dim_home_type = calculated
+		mode: import
+		source = DATATABLE("home_type", STRING, "order", INTEGER, {{"Flat", 1}, {"Villa", 2}})
+

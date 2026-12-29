@@ -1,0 +1,270 @@
+table _Measures
+	lineageTag: 3a3cc37e-2539-5055-a9e1-c80e03141d89
+
+	/// Number of homes sold.
+	measure Sales = COUNTROWS ( fact_sales )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: d6622fb9-fc79-5f5d-8a36-699e23613d48
+
+	/// Total price of all homes sold, in AED.
+	measure 'Sales value' = SUM ( fact_sales[price_aed] )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: c9ab6280-d823-58a9-8201-8ad70dae70c2
+
+	/// The middle price per square metre, in AED: half of the sales cost more and half cost less.
+	measure 'Median price per sqm' = MEDIAN ( fact_sales[price_per_sqm] )
+		formatString: #,0
+		displayFolder: Prices
+		lineageTag: 638badc8-23fb-5941-9be2-ba64bf4761d7
+
+	/// The middle sale price, in AED.
+	measure 'Median price' = MEDIAN ( fact_sales[price_aed] )
+		formatString: #,0
+		displayFolder: Prices
+		lineageTag: 08dc923a-953f-5bb7-853b-d19e41c26197
+
+	/// Last day of the last complete month in the sales data.
+	measure 'Data end' = EOMONTH ( CALCULATE ( MAX ( fact_sales[sale_date] ), ALL ( fact_sales ) ), -1 )
+		formatString: yyyy-mm-dd
+		displayFolder: Dates
+		lineageTag: 78ee7fbb-eb04-52cc-884c-2445a8f69529
+
+	/// Homes sold in the last 12 complete months.
+	measure 'Sales L12M' =
+			VAR e = [Data end]
+			RETURN CALCULATE ( [Sales], DATESINPERIOD ( dim_date[date], e, -12, MONTH ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: aa5bf7e8-0b51-5eb4-95e2-59df651f2598
+
+	/// Homes sold in the 12 months before that.
+	measure 'Sales previous 12M' =
+			VAR e = EOMONTH ( [Data end], -12 )
+			RETURN CALCULATE ( [Sales], DATESINPERIOD ( dim_date[date], e, -12, MONTH ) )
+		formatString: #,0
+		displayFolder: Sales
+		lineageTag: fda63698-8765-5b2e-8cf8-93cb60652dec
+
+	/// How much the last 12 months of sales changed from the 12 months before.
+	measure 'Sales change' = DIVIDE ( [Sales L12M] - [Sales previous 12M], [Sales previous 12M] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Sales
+		lineageTag: 86878996-4861-5a69-924d-d0f8f867dc0a
+
+	/// Middle price per square metre over the last 12 months, in AED. Blank when there are fewer than 30 sales.
+	measure 'Price per sqm L12M' =
+			VAR e = [Data end]
+			RETURN IF ( [Sales L12M] >= 30,
+			    CALCULATE ( [Median price per sqm], DATESINPERIOD ( dim_date[date], e, -12, MONTH ) ) )
+		formatString: #,0
+		displayFolder: Prices
+		lineageTag: fe0cd110-4e9e-551f-bb7e-47764f6bbf5c
+
+	/// Middle price per square metre over the 12 months ending in each month, in AED. Blank when there are fewer than 30 sales.
+	measure 'Price per sqm rolling 12M' =
+			VAR h = IF ( ISFILTERED ( dim_home_type ), SELECTEDVALUE ( dim_home_type[home_type] ), "All" )
+			VAR b = IF ( ISFILTERED ( dim_bedrooms ), SELECTEDVALUE ( dim_bedrooms[bedrooms] ), "All" )
+			VAR s = IF ( ISFILTERED ( fact_sales[stage] ), SELECTEDVALUE ( fact_sales[stage] ) )
+			VAR d = MAX ( dim_date[date] )
+			VAR ready = NOT ISFILTERED ( dim_area ) && NOT ISBLANK ( h ) && NOT ISBLANK ( b ) && NOT ISBLANK ( s ) && d = EOMONTH ( d, 0 )
+			RETURN IF ( ready,
+			    LOOKUPVALUE ( rolling_citywide[price], rolling_citywide[month_start], EOMONTH ( d, -1 ) + 1,
+			        rolling_citywide[stage], s, rolling_citywide[home], h, rolling_citywide[beds], b ),
+			    [Rolling price live] )
+		formatString: #,0
+		displayFolder: Prices
+		lineageTag: 8b8bbfca-b496-5865-92b9-be4c0920f3cc
+
+	/// Works out the rolling price from the sales rows. Used for one area at a time, and to fill the rolling_citywide table. Blank when there are fewer than 30 sales.
+	measure 'Rolling price live' =
+			VAR d = MAX ( dim_date[date] )
+			VAR startDate = CALCULATE ( MIN ( dim_date[date] ), ALL ( dim_date ) )
+			VAR w = DATESINPERIOD ( dim_date[date], d, -12, MONTH )
+			RETURN IF ( d <= [Data end] && d >= EOMONTH ( startDate, 11 ) && CALCULATE ( [Sales], w ) >= 30,
+			    CALCULATE ( [Median price per sqm], w ) )
+		formatString: #,0
+		isHidden
+		displayFolder: Prices
+		lineageTag: 3a07b69d-f39b-5492-a312-eef1cd18d3e9
+
+	/// New rental contracts that started in the last 12 months. Renewals are left out.
+	measure 'New contracts L12M' =
+			VAR e = [Data end]
+			RETURN CALCULATE ( COUNTROWS ( fact_rents ), fact_rents[contract_type] = "New",
+			    DATESINPERIOD ( dim_date[date], e, -12, MONTH ) )
+		formatString: #,0
+		displayFolder: Rents
+		lineageTag: eb49bc95-9221-5e29-b9d6-89e298186a23
+
+	/// Middle yearly rent per square metre on new contracts in the last 12 months, in AED. Blank when there are fewer than 30 contracts.
+	measure 'New rent per sqm L12M' =
+			VAR e = [Data end]
+			RETURN IF ( [New contracts L12M] >= 30,
+			    CALCULATE ( MEDIAN ( fact_rents[rent_per_sqm] ), fact_rents[contract_type] = "New",
+			        DATESINPERIOD ( dim_date[date], e, -12, MONTH ) ) )
+		formatString: #,0
+		displayFolder: Rents
+		lineageTag: e0122a99-1fcc-5356-84fc-0074b3801717
+
+	/// One-year price change for ready flats in one area, comparing the same bedrooms. Blank in totals.
+	measure 'Price growth' = SELECTEDVALUE ( area_summary[price_growth] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Areas
+		lineageTag: 8c24bff0-ed99-51c5-aad3-5ca7f46197cd
+
+	/// Lower end of the likely range for price growth.
+	measure 'Growth low' = SELECTEDVALUE ( area_summary[growth_low] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Areas
+		lineageTag: 8f9b7f82-4b02-5697-b27e-fd4373263c00
+
+	/// Upper end of the likely range for price growth.
+	measure 'Growth high' = SELECTEDVALUE ( area_summary[growth_high] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Areas
+		lineageTag: 544ca80c-5934-5475-b2be-fb5aed3b10e1
+
+	/// A year of rent as a share of the price, for ready flats with the same bedrooms, before costs. Blank in totals.
+	measure 'Rent % of price' = SELECTEDVALUE ( area_summary[gross_yield] )
+		formatString: 0.0%
+		displayFolder: Rents
+		lineageTag: 7b06e9e7-8a66-5aaf-b2c9-e997d460cf35
+
+	/// A year of rent as a share of the price, for one area and one bedroom count.
+	measure 'Rent % by bedrooms' = SELECTEDVALUE ( yield_by_bedrooms[gross_yield] )
+		formatString: 0.0%
+		displayFolder: Rents
+		lineageTag: 4a53b14f-2e57-52f6-af98-2f2b517cc330
+
+	/// How much more new tenants pay than tenants who renew, in one quarter.
+	measure 'New tenant gap' = SELECTEDVALUE ( rent_gap[gap] )
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: Rents
+		lineageTag: 2f8db423-ea96-583a-881e-48497026b68e
+
+	/// Middle price per square metre of the ready flats behind the growth figure, in AED.
+	measure 'Area price per sqm' = SELECTEDVALUE ( area_summary[median_price_per_sqm] )
+		formatString: #,0
+		displayFolder: Areas
+		lineageTag: 2b8e53b6-2ba8-50d8-b651-f8f3f108b3ab
+
+	/// Ready-flat sales in the last 12 months that the growth figure is based on.
+	measure 'Matching sales' = SELECTEDVALUE ( area_summary[sales_12m] )
+		formatString: #,0
+		displayFolder: Areas
+		lineageTag: 33b31d68-d43e-5835-bb9d-ab27d4ca18a0
+
+	/// Middle price of a ready flat for one area and one bedroom count, in AED.
+	measure 'Typical price' = SELECTEDVALUE ( yield_by_bedrooms[price_aed] )
+		formatString: #,0
+		displayFolder: Rents
+		lineageTag: 52a36a89-9db0-5aa2-bd84-4527e31a8a20
+
+	/// Middle yearly rent on new contracts for one area and one bedroom count, in AED.
+	measure 'Typical yearly rent' = SELECTEDVALUE ( yield_by_bedrooms[annual_rent_aed] )
+		formatString: #,0
+		displayFolder: Rents
+		lineageTag: a61575a1-80d3-5c85-ad31-5effda8700b1
+
+	/// Page title that turns neutral when a filter changes what the page shows.
+	measure 'Overview title' =
+			VAR isDefault = SELECTEDVALUE ( dim_home_type[home_type] ) = "Flat" && NOT ISFILTERED ( dim_bedrooms ) && NOT ISFILTERED ( dim_area )
+			VAR home = SWITCH ( SELECTEDVALUE ( dim_home_type[home_type] ), "Flat", "flats", "Villa", "villas", "all homes" )
+			VAR beds = IF ( ISFILTERED ( dim_bedrooms ), SELECTEDVALUE ( dim_bedrooms[bedrooms], "several sizes" ) & " " )
+			VAR place = IF ( ISFILTERED ( dim_area ), SELECTEDVALUE ( dim_area[area], COUNTROWS ( VALUES ( dim_area[area] ) ) & " areas" ) & ": ", "Sales and prices: " )
+			RETURN IF ( isDefault, "Fewer flats are selling, but ready prices are holding", place & beds & home )
+		displayFolder: Titles
+		lineageTag: 3d8d52d7-26f5-5fec-af75-2d1c7d78ea50
+
+	/// Sales change written out for the card.
+	measure 'Sales change text' = IF ( NOT ISBLANK ( [Sales change] ), IF ( [Sales change] < 0, UNICHAR ( 9660 ), UNICHAR ( 9650 ) ) & " " & FORMAT ( ABS ( [Sales change] ), "0.0%" ) & " on the year before" )
+		displayFolder: Titles
+		lineageTag: ebfe5118-195e-5e1e-8772-18621284357e
+
+	/// Name of the area that was chosen.
+	measure 'Area title' = SELECTEDVALUE ( dim_area[area], "Right-click an area and choose Drill through" )
+		displayFolder: Titles
+		lineageTag: 5049316c-3c20-5498-92a7-b2284e3a9844
+
+	/// The likely range for price growth, written out.
+	measure 'Growth range text' = IF ( NOT ISBLANK ( [Growth low] ), FORMAT ( [Growth low], "+0.0%;-0.0%;0.0%" ) & " to " & FORMAT ( [Growth high], "+0.0%;-0.0%;0.0%" ), IF ( HASONEVALUE ( dim_area[area] ), "Too few matching sales" ) )
+		displayFolder: Titles
+		lineageTag: 0cc8868a-07c6-5344-a501-7e328238796f
+
+	/// Price per square metre as text for the tooltip.
+	measure 'Tip Area price per sqm' = IF ( ISBLANK ( [Area price per sqm] ), "Too few sales", FORMAT ( [Area price per sqm], "#,0" ) )
+		displayFolder: Titles
+		lineageTag: 893efb0e-bf1d-5030-86d5-4ed1efb2df3d
+
+	/// Growth as text for the tooltip.
+	measure 'Tip Price growth' = IF ( ISBLANK ( [Price growth] ), "Too few sales", FORMAT ( [Price growth], "+0.0%;-0.0%;0.0%" ) )
+		displayFolder: Titles
+		lineageTag: 65791c9d-0f96-577a-aa80-cca22738a91e
+
+	/// Rent share as text for the tooltip.
+	measure 'Tip Rent % of price' = IF ( ISBLANK ( [Rent % of price] ), "Too few contracts", FORMAT ( [Rent % of price], "0.0%" ) )
+		displayFolder: Titles
+		lineageTag: f8fbedd5-7d8f-5d93-8f85-10e6b8ae604e
+
+	/// Matching sales as text for the tooltip.
+	measure 'Tip Matching sales' = IF ( ISBLANK ( [Matching sales] ), "Too few sales", FORMAT ( [Matching sales], "#,0" ) )
+		displayFolder: Titles
+		lineageTag: 6c03f994-af09-5ff6-8c00-f1c0fb2ec7c4
+
+	/// Orange for the three fastest-rising areas, grey-blue for the rest.
+	measure 'Growth bar colour' =
+			VAR g = [Price growth]
+			RETURN IF ( NOT ISBLANK ( g ), IF ( COUNTROWS ( FILTER ( ALL ( area_summary ), area_summary[price_growth] > g ) ) < 3, "#E8794F", "#5D858F" ) )
+		displayFolder: Titles
+		lineageTag: 3bda998b-7ce2-5bce-93e8-8f34629300cd
+
+	/// Orange for the three cheapest areas per square metre, grey-blue for the rest.
+	measure 'Rent bar colour' =
+			VAR p = [Area price per sqm]
+			RETURN IF ( NOT ISBLANK ( p ), IF ( COUNTROWS ( FILTER ( ALL ( area_summary ), area_summary[median_price_per_sqm] < p ) ) < 3, "#E8794F", "#5D858F" ) )
+		displayFolder: Titles
+		lineageTag: 3a1d6a69-7b2e-56a2-b8ae-704a4ec8996b
+
+	/// Middle yearly rent per square metre on new contracts that started in each month, in AED. Blank when there are fewer than 30.
+	measure 'New rent per sqm by month' =
+			IF ( MAX ( dim_date[date] ) <= [Data end] && CALCULATE ( COUNTROWS ( fact_rents ), fact_rents[contract_type] = "New" ) >= 30,
+			    CALCULATE ( MEDIAN ( fact_rents[rent_per_sqm] ), fact_rents[contract_type] = "New" ) )
+		formatString: #,0
+		displayFolder: Rents
+		lineageTag: 83965b67-feca-5e16-9e5e-9fc0e2400913
+
+	/// One-sentence summary under the Overview title.
+	measure 'Overview story' =
+			VAR home = SWITCH ( SELECTEDVALUE ( dim_home_type[home_type] ), "Flat", "flats", "Villa", "villas", "homes" )
+			VAR c = [Sales change]
+			RETURN IF ( ISBLANK ( [Sales L12M] ), "No sales in the last 12 months for this choice.", FORMAT ( [Sales L12M], "#,0" ) & " " & home & " sold in the last 12 months" & IF ( NOT ISBLANK ( c ), ", " & IF ( c < 0, "down ", "up " ) & FORMAT ( ABS ( c ), "0.0%" ) & " on the year before" ) & "." )
+		displayFolder: Titles
+		lineageTag: d68f8363-2c75-5e52-9bef-2a90c008d737
+
+	/// One-sentence summary under the Areas title.
+	measure 'Areas story' =
+			VAR t = TOPN ( 1, ALL ( area_summary ), area_summary[price_growth], DESC )
+			RETURN "Ready flats in " & MAXX ( t, area_summary[area] ) & " rose about " & FORMAT ( MAXX ( t, area_summary[price_growth] ), "0%" ) & " in a year, the most of " & COUNTROWS ( ALL ( area_summary ) ) & " areas."
+		displayFolder: Titles
+		lineageTag: 05d32249-e53a-560c-8e48-53babcc1152b
+
+	/// One-sentence summary under the Rent title.
+	measure 'Rent story' =
+			VAR t = TOPN ( 1, ALL ( area_summary ), area_summary[gross_yield], DESC )
+			RETURN "In " & MAXX ( t, area_summary[area] ) & ", a year of rent is worth " & FORMAT ( MAXX ( t, area_summary[gross_yield] ), "0.0%" ) & " of the price, before costs."
+		displayFolder: Titles
+		lineageTag: c0059ff1-0692-512a-b811-c67b63b926c3
+
+	column placeholder
+		dataType: string
+		isHidden
+		lineageTag: 0d870e46-514e-5676-9ba8-7aa67b23bfef
+		summarizeBy: none
+		sourceColumn: placeholder
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [placeholder = text], {})
+

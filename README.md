@@ -1,6 +1,6 @@
 # Dubai: Rent or Buy?
 
-A data analysis project with SQL, Python, machine learning and D3.
+A data analysis project with SQL, Python, Power BI, machine learning and D3.
 
 **Where in Dubai are flat prices rising fastest, and where does renting beat buying?**
 
@@ -12,6 +12,11 @@ A data analysis project with SQL, Python, machine learning and D3.
 
 ![3D-style map of Dubai where taller columns mean higher prices](docs/map.jpg)
 ![Rent or buy calculator](docs/calculator.jpg)
+
+## Power BI dashboard
+![Overview page: sales, prices and rents](docs/dashboard-overview.jpg)
+
+Four pages: Overview, Areas, Rent, and a detail page for any one area. [Watch the 45-second tour](https://nasrawi04.github.io/dubai-rent-or-buy-data-analysis/#dashboard), or see [every page and formula](dashboard/README.md).
 
 This is an independent student project, not financial or investment advice.
 
@@ -39,7 +44,7 @@ node serve.mjs
 | `src/` | The one-command pipeline |
 | `ml/` | Price model |
 | `site/` | The scroll story and calculator (D3, GSAP) |
-| `dashboard/` | Power BI dashboard notes |
+| `dashboard/` | Power BI dashboard: model, formulas and checks |
 
 ## How the numbers work
 - **Medians, not averages,** so a few huge deals don't distort an area.

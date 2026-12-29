@@ -1,0 +1,85 @@
+table area_summary
+	lineageTag: 0260dcdc-2e91-5445-9d8a-99c61355bfef
+
+	column area_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 94136ec1-6719-5ab7-95e7-80f0f4608ed4
+		summarizeBy: none
+		sourceColumn: area_id
+
+	column area
+		dataType: string
+		isHidden
+		lineageTag: abaa3d99-6b1d-5724-b56e-67fb1bdfb488
+		summarizeBy: none
+		sourceColumn: area
+
+	column sales_12m
+		dataType: int64
+		formatString: 0
+		lineageTag: bb72bfb2-023b-51e9-ad4d-28e02038ce2d
+		summarizeBy: none
+		sourceColumn: sales_12m
+
+	column sales_prev_12m
+		dataType: int64
+		formatString: 0
+		lineageTag: 82990f36-4a20-5d8e-b09b-8bbfe4653681
+		summarizeBy: none
+		sourceColumn: sales_prev_12m
+
+	column median_price_per_sqm
+		dataType: double
+		formatString: #,0
+		lineageTag: 2b445ef4-8b3c-54cd-a18b-2bf306971138
+		summarizeBy: none
+		sourceColumn: median_price_per_sqm
+
+	column price_growth
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 72d93fa1-4fa2-505a-b69b-c3db3e1de664
+		summarizeBy: none
+		sourceColumn: price_growth
+
+	column gross_yield
+		dataType: double
+		formatString: 0.0%
+		lineageTag: bae17804-a801-56cc-9506-4c583e9bf7fd
+		summarizeBy: none
+		sourceColumn: gross_yield
+
+	column new_rents_12m
+		dataType: int64
+		formatString: 0
+		lineageTag: 2601da5e-1e25-5654-ad2f-97c4799de9b0
+		summarizeBy: none
+		sourceColumn: new_rents_12m
+
+	column growth_low
+		dataType: double
+		formatString: 0.0%
+		lineageTag: cd65060a-bb34-540b-b2ba-1efe329a5f96
+		summarizeBy: none
+		sourceColumn: growth_low
+
+	column growth_high
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 22b113fd-b480-52f4-b824-243213ebfe23
+		summarizeBy: none
+		sourceColumn: growth_high
+
+	partition area_summary = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\area_summary.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Removed = Table.RemoveColumns(Headers, {"official_name"}),
+				    Typed = Table.TransformColumnTypes(Removed, {{"area_id", Int64.Type}, {"area", type text}, {"sales_12m", Int64.Type}, {"sales_prev_12m", Int64.Type}, {"median_price_per_sqm", type number}, {"price_growth", type number}, {"gross_yield", type number}, {"new_rents_12m", Int64.Type}, {"growth_low", type number}, {"growth_high", type number}}, "en-US")
+				in
+				    Typed
+

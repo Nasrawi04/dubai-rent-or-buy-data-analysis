@@ -1,0 +1,66 @@
+table fact_sales
+	lineageTag: 7ec1a230-9100-5d80-b16e-1932ee09da06
+
+	column sale_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 11116bed-70fc-5e64-b396-f3b512f85ad1
+		summarizeBy: none
+		sourceColumn: sale_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column area_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1f684f0c-c4fa-5eb6-a490-cd54921e01e0
+		summarizeBy: none
+		sourceColumn: area_id
+
+	column home_type
+		dataType: string
+		isHidden
+		lineageTag: 765626ce-ca04-5395-abd9-317c457ec2d2
+		summarizeBy: none
+		sourceColumn: home_type
+
+	column stage
+		dataType: string
+		lineageTag: 532174e8-af98-51dc-a3c9-7713b64cc2ba
+		summarizeBy: none
+		sourceColumn: stage
+
+	column bedrooms
+		dataType: string
+		isHidden
+		lineageTag: b79e757b-d649-5489-b09c-49d8664e49e9
+		summarizeBy: none
+		sourceColumn: bedrooms
+
+	column price_aed
+		dataType: double
+		formatString: #,0
+		lineageTag: d1b135d9-b806-5ab2-8126-9d4ab5313708
+		summarizeBy: none
+		sourceColumn: price_aed
+
+	column price_per_sqm
+		dataType: double
+		formatString: #,0
+		lineageTag: 646cbdc1-ee08-5ff0-a5f5-cef1e6bbbe0a
+		summarizeBy: none
+		sourceColumn: price_per_sqm
+
+	partition fact_sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\fact_sales.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Removed = Table.RemoveColumns(Headers, {"size_sqm"}),
+				    Typed = Table.TransformColumnTypes(Removed, {{"sale_date", type date}, {"area_id", Int64.Type}, {"home_type", type text}, {"stage", type text}, {"bedrooms", type text}, {"price_aed", type number}, {"price_per_sqm", type number}}, "en-US")
+				in
+				    Typed
+

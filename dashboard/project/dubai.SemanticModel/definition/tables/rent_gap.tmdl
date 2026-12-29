@@ -1,0 +1,36 @@
+table rent_gap
+	lineageTag: 72b7113c-07f1-58cb-849f-5251277017f4
+
+	column quarter
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 95890bec-9060-5b86-ae8e-d5df063312df
+		summarizeBy: none
+		sourceColumn: quarter
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column area_bedroom_pairs
+		dataType: int64
+		formatString: 0
+		lineageTag: d44f65b9-b78e-578e-a875-2eac09ae77d7
+		summarizeBy: none
+		sourceColumn: area_bedroom_pairs
+
+	column gap
+		dataType: double
+		formatString: 0.0%
+		lineageTag: eab8e3e1-ab47-510d-825c-a906a68f7c37
+		summarizeBy: none
+		sourceColumn: gap
+
+	partition rent_gap = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\rent_gap.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"quarter", type date}, {"area_bedroom_pairs", Int64.Type}, {"gap", type number}}, "en-US")
+				in
+				    Typed
+

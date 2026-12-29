@@ -1,0 +1,84 @@
+table yield_by_bedrooms
+	lineageTag: 40160c5c-79d7-5594-b5ae-84fa88f9fc9b
+
+	column area
+		dataType: string
+		isHidden
+		lineageTag: f0a224a2-a860-5e75-b188-eddba7a7131d
+		summarizeBy: none
+		sourceColumn: area
+
+	column area_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8663d521-1c20-54b4-b4e9-bd31b48d07f9
+		summarizeBy: none
+		sourceColumn: area_id
+
+	column bedrooms
+		dataType: string
+		isHidden
+		lineageTag: 136c145a-ae95-5e2e-9f86-4a03755d2b46
+		summarizeBy: none
+		sourceColumn: bedrooms
+
+	column n_sales
+		dataType: int64
+		formatString: 0
+		lineageTag: b518e350-1ada-5cbc-a755-8496e3ddf600
+		summarizeBy: none
+		sourceColumn: n_sales
+
+	column price_aed
+		dataType: double
+		formatString: #,0
+		lineageTag: d1ea102a-ec7d-5eff-87bc-97fce3a46f9f
+		summarizeBy: none
+		sourceColumn: price_aed
+
+	column price_per_sqm
+		dataType: double
+		formatString: #,0
+		lineageTag: 72b198fd-152d-5a00-af76-090a123c88bc
+		summarizeBy: none
+		sourceColumn: price_per_sqm
+
+	column n_rents
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f725526-3547-50e1-84bc-352d384e0a33
+		summarizeBy: none
+		sourceColumn: n_rents
+
+	column annual_rent_aed
+		dataType: double
+		formatString: #,0
+		lineageTag: 743910d9-f40a-51f9-8a87-d8a0a3b58e4e
+		summarizeBy: none
+		sourceColumn: annual_rent_aed
+
+	column rent_per_sqm
+		dataType: double
+		formatString: #,0
+		lineageTag: f6d19a8d-d0f2-5880-9f63-b58af35fbb39
+		summarizeBy: none
+		sourceColumn: rent_per_sqm
+
+	column gross_yield
+		dataType: double
+		formatString: 0.0%
+		lineageTag: c0233ad9-5265-5295-a4cd-2442f4a99218
+		summarizeBy: none
+		sourceColumn: gross_yield
+
+	partition yield_by_bedrooms = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\yield_by_bedrooms.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Headers, {{"area", type text}, {"area_id", Int64.Type}, {"bedrooms", type text}, {"n_sales", Int64.Type}, {"price_aed", type number}, {"price_per_sqm", type number}, {"n_rents", Int64.Type}, {"annual_rent_aed", type number}, {"rent_per_sqm", type number}, {"gross_yield", type number}}, "en-US")
+				in
+				    Typed
+

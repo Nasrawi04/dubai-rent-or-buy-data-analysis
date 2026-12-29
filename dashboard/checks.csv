@@ -1,0 +1,31 @@
+check,expected,power_bi,match
+All sales,745526,745526.0,yes
+All sales value,1460333356626.0,1460333356626.0,yes
+All rental contracts,2272699,2272699.0,yes
+Villa sales,81454,81454.0,yes
+Sales in 2025,176741,176741.0,yes
+"Flats sold, November 2026",7838,7838.0,yes
+"Ready flat price, November 2026",16027.0,16027.0,yes
+"Flats sold, last 12 months",124946,124946.0,yes
+"Flats sold, previous 12 months",159500,159500.0,yes
+Change in flat sales,-0.2166,-0.2166,yes
+"Ready flat price, last 12 months",15472.0,15472.0,yes
+"Off-plan flat price, last 12 months",19274.0,19274.0,yes
+Rolling price at December 2020,8593.0,8593.0,yes
+"Studio flats, last 12 months",38242,38242.0,yes
+"4+ bed flats, last 12 months",888,888.0,yes
+"New flat contracts, last 12 months",217614,217614.0,yes
+"New flat rent, last 12 months",958.0,958.0,yes
+"Dubai Marina, Harbour & JBR: ready flat price",21437.0,21437.0,yes
+"Dubai Marina, Harbour & JBR: growth",0.0741,0.0741,yes
+"Dubai Marina, Harbour & JBR: rent % of price",0.0542,0.0542,yes
+Palm Jumeirah: ready flat price,29432.0,29432.0,yes
+Palm Jumeirah: growth,0.108,0.108,yes
+Palm Jumeirah: rent % of price,0.0467,0.0467,yes
+International City Phase 1: ready flat price,7143.0,7143.0,yes
+International City Phase 1: growth,0.0606,0.0606,yes
+International City Phase 1: rent % of price,0.0926,0.0926,yes
+Dubai Silicon Oasis: growth,0.215,0.215,yes
+Areas with growth figures,34,34.0,yes
+"New tenant gap, Q1 2025",0.1728,0.1728,yes
+"New tenant gap, Q3 2026",0.0611,0.0611,yes
