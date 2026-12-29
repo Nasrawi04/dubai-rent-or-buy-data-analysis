@@ -1,12 +1,14 @@
 # Dubai: Rent or Buy?
 
+A data analysis project with SQL, Python, machine learning and D3.
+
 **Where in Dubai are flat prices rising fastest, and where does renting beat buying?**
 
 1. **The fastest rises are inland.** Ready flats in Dubai Silicon Oasis rose 21.5% in a year, but on only 177 sales, so the likely range is 14% to 26%. Jumeirah Village Triangle (+17.4%) and Liwan & Falcon City (+16.0%) follow.
 2. **Cheaper areas earn more rent for the price.** A year's rent is 9.3% of the price in International City Phase 1 and 4.7% on Palm Jumeirah, before costs.
 3. **Buying needs time.** For a typical one-bed in Jumeirah Village Circle, buying becomes cheaper after about 3 years. On Palm Jumeirah it takes about 5. This depends on the assumptions, which you can change on the site.
 
-**[Open the live site](https://nasrawi04.github.io/dubai-rent-or-buy/)**
+**[Open the live site](https://nasrawi04.github.io/dubai-rent-or-buy-data-analysis/)**
 
 ![3D-style map of Dubai where taller columns mean higher prices](docs/map.jpg)
 ![Rent or buy calculator](docs/calculator.jpg)
